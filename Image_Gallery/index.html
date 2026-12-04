@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="A responsive, modern image gallery with category filtering, smooth hover animations, and a full-screen interactive lightbox modal.">
+  <title>Ranjith | Modern Interactive Image Gallery</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Header Section -->
+  <header class="gallery-header">
+    <div class="header-container">
+      <div class="brand-badge">
+        <span class="badge-dot"></span>
+        Curated Photography
+      </div>
+      <h1 class="gallery-title">Ranjith Visuals</h1>
+      <p class="gallery-subtitle">
+        Explore breathtaking moments across nature, modern architecture, world travels, and wild creatures.
+      </p>
+
+      <!-- Category Filter Controls -->
+      <nav class="filter-nav" aria-label="Gallery categories">
+        <div class="filter-group" role="tablist">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" id="tab-all">
+            <span>All Works</span>
+            <span class="filter-count" id="count-all">12</span>
+          </button>
+          <button class="filter-btn" data-filter="nature" role="tab" aria-selected="false" id="tab-nature">
+            <span>Nature</span>
+            <span class="filter-count" id="count-nature">3</span>
+          </button>
+          <button class="filter-btn" data-filter="architecture" role="tab" aria-selected="false" id="tab-architecture">
+            <span>Architecture</span>
+            <span class="filter-count" id="count-architecture">3</span>
+          </button>
+          <button class="filter-btn" data-filter="travel" role="tab" aria-selected="false" id="tab-travel">
+            <span>Travel</span>
+            <span class="filter-count" id="count-travel">3</span>
+          </button>
+          <button class="filter-btn" data-filter="wildlife" role="tab" aria-selected="false" id="tab-wildlife">
+            <span>Wildlife</span>
+            <span class="filter-count" id="count-wildlife">3</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Gallery Main Section -->
+  <main class="gallery-main">
+    <div class="gallery-container">
+      <div class="gallery-grid" id="galleryGrid" aria-live="polite">
+
+        <!-- Nature 1 -->
+        <article class="gallery-item" data-category="nature" tabindex="0" role="button"
+          aria-label="Emerald Alpine Lake in Nature">
+          <div class="item-inner">
+            <div class="img-wrapper">
+              <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+                alt="Turquoise alpine lake reflecting majestic pine-covered peaks under a vibrant evening sky"
+                loading="lazy">
+              <div class="category-tag">Nature</div>
+              <div class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+            <div class="item-overlay">
+              <h2 class="item-title">Emerald Alpine Sanctuary</h2>
+              <p class="item-meta">Canadian Rockies • Glacial Basin</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Architecture 1 -->
+        <article class="gallery-item" data-category="architecture" tabindex="0" role="button"
+          aria-label="Futuristic Glass Tower in Architecture">
+          <div class="item-inner">
+            <div class="img-wrapper">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+                alt="Towering skyscraper with reflective geometric glass panels reaching into blue clouds"
+                loading="lazy">
+              <div class="category-tag">Architecture</div>
+              <div class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+            <div class="item-overlay">
+              <h2 class="item-title">Reflective Horizon Skyscraper</h2>
+              <p class="item-meta">Tokyo, Japan • Modernist Glass</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Travel 1 -->
+        <article class="gallery-item" data-category="travel" tabindex="0" role="button"
+          aria-label="Santorini Sunset Caldera in Travel">
+          <div class="item-inner">
+            <div class="img-wrapper">
+              <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1200&q=80"
+                alt="Whitewashed village overlooking the Aegean sea during golden hour twilight" loading="lazy">
+              <div class="category-tag">Travel</div>
+              <div class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+            <div class="item-overlay">
+              <h2 class="item-title">Santorini Caldera Twilight</h2>
+              <p class="item-meta">Oia, Greece • Cycladic Coastline</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Wildlife 1 -->
+        <article class="gallery-item" data-category="wildlife" tabindex="0" role="button"
+          aria-label="Highland Monarch Stag in Wildlife">
+          <div class="item-inner">
+            <div class="img-wrapper">
+              <img src="https://images.unsplash.com/photo-1484406566174-9da000fda645?auto=format&fit=crop&w=1200&q=80"
+                alt="Majestic red deer stag with sprawling antlers standing proudly in the morning mist" loading="lazy">
+              <div class="category-tag">Wildlife</div>
+              <div class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+            <div class="item-overlay">
+              <h2 class="item-title">Highland Monarch Stag</h2>
+              <p class="item-meta">Scottish Highlands • Morning Heather</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Nature 2 -->
+        <article class="gallery-item" data-category="nature" tabindex="0" role="button"
+          aria-label="Misty Pine Forest Trail in Nature">
+          <div class="item-inner">
+            <div class="img-wrapper">
+              <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80"
+                alt="Dense foggy evergreen woodland with sunbeams piercing through ancient evergreen canopy"
+                loading="lazy">
+              <div class="category-tag">Nature</div>
+              <div class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+            <div class="item-overlay">
+              <h2 class="item-title">Ethereal Pine Canopy</h2>
+              <p class="item-meta">Black Forest • Germany</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Architecture 2 -->
+        <article class="gallery-item" data-category="architecture" tabindex="0" role="button"
+          aria-label="Contemporary Minimalist Villa in Architecture">
+          <div class="item-inner">
+            <div class="img-wrapper">
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80"
+                alt="Luxurious architectural residence with pristine pool reflections and warm indoor glow"
+                loading="lazy">
+              <div class="category-tag">Architecture</div>
+              <div class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+            <div class="item-overlay">
+              <h2 class="item-title">Minimalist Glass Haven</h2>
+              <p class="item-meta">Palm Springs • Geometric Design</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Travel 2 -->
+        <article class="gallery-item" data-category="travel" tabindex="0" role="button"
+          aria-label="Kyoto Bamboo Path in Travel">
+          <div class="item-inner">
+            <div class="img-wrapper">
+              <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80"
+                alt="Stone pathway winding through the towering green bamboo grove of Arashiyama" loading="lazy">
+              <div class="category-tag">Travel</div>
+              <div class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+            <div class="item-overlay">
+              <h2 class="item-title">Arashiyama Bamboo Grove</h2>
+              <p class="item-meta">Kyoto, Japan • Sacred Path</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Wildlife 2
+        <article class="gallery-item" data-category="wildlife" tabindex="0" role="button"
+          aria-label="Arctic Red Fox in Wildlife">
+          <div class="item-inner">
+            <div class="img-wrapper">
+              <img src="https://images.unsplash.com/photo-1474511320723-9a56873ee67b?auto=format&fit=crop&w=1200&q=80"
+                alt="Curious wild red fox sitting poised amidst the crisp white winter snow" loading="lazy">
+              <div class="category-tag">Wildlife</div>
+              <div class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+            <div class="item-overlay">
+              <h2 class="item-title">Crimson Fox on Powder</h2>
+              <p class="item-meta">Hokkaido, Japan • Winter Solitude</p>
+            </div>
+          </div>
+        </article> -->
+
+        <!-- Nature 3 -->
+        <article class="gallery-item" data-category="nature" tabindex="0" role="button"
+          aria-label="Golden Sand Dunes in Nature">
+          <div class="item-inner">
+            <div class="img-wrapper">
+              <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=80"
+                alt="Endless undulating desert dunes carved by wind under the warm glow of late afternoon"
+                loading="lazy">
+              <div class="category-tag">Nature</div>
+              <div class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+            <div class="item-overlay">
+              <h2 class="item-title">Namibian Dune Crests</h2>
+              <p class="item-meta">Sossusvlei • Wind-sculpted Waves</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Architecture 3 -->
+        <article class="gallery-item" data-category="architecture" tabindex="0" role="button"
+          aria-label="Clean Minimalist Architecture in Architecture">
+          <div class="item-inner">
+            <div class="img-wrapper">
+              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80"
+                alt="Pure architectural geometry with clean white curves, natural sunlight and shadow patterns"
+                loading="lazy">
+              <div class="category-tag">Architecture</div>
+              <div class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+            <div class="item-overlay">
+              <h2 class="item-title">Sculptural Form & Shadow</h2>
+              <p class="item-meta">Valencia, Spain • Modernist Pavilion</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Travel 3 -->
+        <article class="gallery-item" data-category="travel" tabindex="0" role="button"
+          aria-label="Amalfi Coast Cliffs in Travel">
+          <div class="item-inner">
+            <div class="img-wrapper">
+              <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80"
+                alt="Picturesque pastel houses perched on dramatic cliffs overlooking the sapphire Tyrrhenian sea"
+                loading="lazy">
+              <div class="category-tag">Travel</div>
+              <div class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+            <div class="item-overlay">
+              <h2 class="item-title">Amalfi Cliffside Dream</h2>
+              <p class="item-meta">Positano, Italy • Tyrrhenian Sea</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Wildlife 3 -->
+        <article class="gallery-item" data-category="wildlife" tabindex="0" role="button"
+          aria-label="Oceanic Humpback Whale in Wildlife">
+          <div class="item-inner">
+            <div class="img-wrapper">
+              <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=1200&q=80"
+                alt="Magnificent humpback whale gliding gracefully through crystalline deep blue waters" loading="lazy">
+              <div class="category-tag">Wildlife</div>
+              <div class="expand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+            </div>
+            <div class="item-overlay">
+              <h2 class="item-title">Oceanic Leviathan</h2>
+              <p class="item-meta">Pacific Ocean • Deep Blue Current</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <aside class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-label="Image Preview Lightbox">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+
+    <div class="lightbox-content">
+      <!-- Lightbox Header / Controls -->
+      <div class="lightbox-header">
+        <div class="lightbox-info">
+          <span class="lightbox-badge" id="lightboxCategory">Nature</span>
+          <span class="lightbox-counter" id="lightboxCounter">1 / 12</span>
+        </div>
+
+        <div class="lightbox-actions">
+          <span class="kbd-hint" aria-hidden="true">ESC to close • Arrows to navigate</span>
+          <button class="lightbox-btn close-btn" id="lightboxCloseBtn" aria-label="Close Lightbox (Escape)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Stage with Navigation Arrows -->
+      <div class="lightbox-stage">
+        <!-- Previous Button -->
+        <button class="lightbox-nav-btn prev-btn" id="lightboxPrevBtn" aria-label="Previous Image (Left Arrow)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Image Container with Spinner -->
+        <div class="lightbox-media-wrapper" id="lightboxMediaWrapper">
+          <div class="lightbox-spinner" id="lightboxSpinner" aria-hidden="true"></div>
+          <img src="" alt="" class="lightbox-img" id="lightboxImage">
+        </div>
+
+        <!-- Next Button -->
+        <button class="lightbox-nav-btn next-btn" id="lightboxNextBtn" aria-label="Next Image (Right Arrow)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lightbox Caption & Details Footer -->
+      <div class="lightbox-footer">
+        <h3 class="lightbox-title" id="lightboxTitle"></h3>
+        <p class="lightbox-meta" id="lightboxMeta"></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="gallery-footer">
+    <div class="footer-container">
+      <p>© 2026 Lumina Gallery • Designed with modern HTML5, CSS3 Grid & Vanilla JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
