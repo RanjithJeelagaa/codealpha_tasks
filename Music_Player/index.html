@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111019">
+    <meta name="description" content="A simple local music player with a playlist, playback controls, and volume adjustment.">
+    <title>Afterhours — Music Player</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Afterhours home">
+          <span class="brand-mark" aria-hidden="true">♫</span>
+          <span>afterhours</span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> YOUR LOCAL MUSIC</div>
+        <button class="icon-button mobile-playlist-toggle" id="playlist-toggle" type="button" aria-label="Show playlist" aria-expanded="false" aria-controls="playlist-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </header>
+
+      <div class="content-grid">
+        <section class="listening-panel" aria-labelledby="listening-title">
+          <div class="section-kicker"><span class="kicker-line"></span> NOW PLAYING</div>
+          <div class="artwork-wrap">
+            <div class="artwork" aria-hidden="true">
+              <div class="artwork-glow"></div>
+              <div class="vinyl">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-label"><span>AH</span></div>
+              </div>
+              <span class="artwork-star star-one">✳</span>
+              <span class="artwork-star star-two">✳</span>
+              <span class="artwork-orbit"></span>
+              <span class="artwork-caption">SIDE A <span>—</span> 01</span>
+            </div>
+            <div class="artwork-shadow"></div>
+          </div>
+
+          <div class="track-heading">
+            <div>
+              <p class="track-eyebrow">YOUR COLLECTION <span class="tiny-equalizer" aria-hidden="true"><i></i><i></i><i></i></span></p>
+              <h1 id="track-title">Choose a track</h1>
+              <p class="track-artist" id="track-artist">Local audio</p>
+            </div>
+            <button class="icon-button like-button" id="like-button" type="button" aria-label="Add to favorites" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 4.1-8.8 10-8.8 10s-8.8-5.9-8.8-10a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg>
+            </button>
+          </div>
+
+          <div class="timeline">
+            <span class="time-label" id="current-time">0:00</span>
+            <input id="progress" class="range-input progress-input" type="range" min="0" max="100" value="0" aria-label="Track progress">
+            <span class="time-label" id="duration">0:00</span>
+          </div>
+
+          <div class="main-controls">
+            <button class="icon-button shuffle-button" id="shuffle-button" type="button" aria-label="Shuffle off" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M4 4l5 5m3 3 9 9"/></svg>
+            </button>
+            <button class="icon-button transport-button" id="previous-button" type="button" aria-label="Previous track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 8 12l11 7V5Z"/></svg>
+            </button>
+            <button class="play-button" id="play-button" type="button" aria-label="Play">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zm5 0h3v14h-3z"/></svg>
+            </button>
+            <button class="icon-button transport-button" id="next-button" type="button" aria-label="Next track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l11 7-11 7V5Z"/></svg>
+            </button>
+            <button class="icon-button repeat-button" id="autoplay-button" type="button" aria-label="Autoplay on" aria-pressed="true" title="Autoplay on">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg>
+              <span class="autoplay-indicator"></span>
+            </button>
+          </div>
+          <div class="volume-control">
+            <button class="icon-button volume-button" id="volume-button" type="button" aria-label="Mute">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+            </button>
+            <input id="volume" class="range-input volume-input" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+            <span class="volume-label">VOLUME</span>
+          </div>
+          <p class="keyboard-hint">A LITTLE MUSIC FOR THE MOMENT <span>✳</span></p>
+        </section>
+
+        <aside class="playlist-panel" id="playlist-panel" aria-labelledby="playlist-title">
+          <div class="playlist-header">
+            <div>
+              <div class="section-kicker"><span class="kicker-line"></span> THE QUEUE</div>
+              <h2 id="playlist-title">Your playlist<span class="playlist-count" id="playlist-count">00</span></h2>
+            </div>
+            <button class="text-button" id="play-all-button" type="button">PLAY ALL <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="playlist-summary">
+            <span class="summary-art" aria-hidden="true"><span>♫</span></span>
+            <span><strong>Local collection</strong><small>ON THIS DEVICE</small></span>
+            <span class="summary-duration" id="total-duration">-- MIN</span>
+          </div>
+          <div class="playlist-columns" aria-hidden="true"><span>TRACK</span><span>TIME</span><span></span></div>
+          <ol class="track-list" id="track-list" aria-label="Playlist"></ol>
+          <p class="playlist-footnote"><span>✳</span> YOUR MUSIC, YOUR MOMENT.</p>
+        </aside>
+      </div>
+
+      <footer class="footer"><span>AFTERHOURS AUDIO PLAYER</span><span>MADE FOR SLOWER MOMENTS <b>✳</b></span></footer>
+      <audio id="audio" preload="metadata"></audio>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>
