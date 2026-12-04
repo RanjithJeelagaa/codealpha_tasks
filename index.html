@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A sleek, modern, and responsive web calculator" />
+    <title>Modern Glassmorphism Calculator</title>
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Ambient background glow elements -->
+    <div class="glow-orb orb-1" aria-hidden="true"></div>
+    <div class="glow-orb orb-2" aria-hidden="true"></div>
+
+    <main class="calculator-wrapper">
+        <div class="calculator-card" role="region" aria-label="Calculator">
+
+            <!-- Top Utility / Window Bar -->
+            <header class="calculator-header">
+                <div class="window-controls" aria-hidden="true">
+                    <span class="dot close"></span>
+                    <span class="dot minimize"></span>
+                    <span class="dot maximize"></span>
+                </div>
+                <div class="calculator-title">CALC PRO</div>
+            </header>
+
+            <!-- Display Screen -->
+            <section class="display-container" aria-live="polite">
+                <!-- Previous Expression / History Row -->
+                <div class="display-row previous-operand" id="previous-operand" aria-label="Calculation history"></div>
+                <!-- Current Number / Input Row -->
+                <div class="display-row current-operand" id="current-operand" aria-label="Current input">0</div>
+            </section>
+
+            <!-- Keypad Grid -->
+            <section class="keypad-grid" role="group" aria-label="Calculator Keypad">
+
+                <!-- Row 1: Clear, Delete, Modulo/Percent, Division -->
+                <button type="button" class="btn btn-func" data-action="all-clear" data-key="Escape"
+                    aria-label="All Clear">AC</button>
+                <button type="button" class="btn btn-func" data-action="delete" data-key="Backspace"
+                    aria-label="Delete">DEL</button>
+                <button type="button" class="btn btn-func" data-action="percent" data-key="%"
+                    aria-label="Percent">%</button>
+                <button type="button" class="btn btn-operator" data-action="operator" data-value="÷" data-key="/"
+                    aria-label="Divide">÷</button>
+
+                <!-- Row 2: 7, 8, 9, Multiplication -->
+                <button type="button" class="btn btn-num" data-action="number" data-value="7" data-key="7">7</button>
+                <button type="button" class="btn btn-num" data-action="number" data-value="8" data-key="8">8</button>
+                <button type="button" class="btn btn-num" data-action="number" data-value="9" data-key="9">9</button>
+                <button type="button" class="btn btn-operator" data-action="operator" data-value="×" data-key="*"
+                    aria-label="Multiply">×</button>
+
+                <!-- Row 3: 4, 5, 6, Subtraction -->
+                <button type="button" class="btn btn-num" data-action="number" data-value="4" data-key="4">4</button>
+                <button type="button" class="btn btn-num" data-action="number" data-value="5" data-key="5">5</button>
+                <button type="button" class="btn btn-num" data-action="number" data-value="6" data-key="6">6</button>
+                <button type="button" class="btn btn-operator" data-action="operator" data-value="−" data-key="-"
+                    aria-label="Subtract">−</button>
+
+                <!-- Row 4: 1, 2, 3, Addition -->
+                <button type="button" class="btn btn-num" data-action="number" data-value="1" data-key="1">1</button>
+                <button type="button" class="btn btn-num" data-action="number" data-value="2" data-key="2">2</button>
+                <button type="button" class="btn btn-num" data-action="number" data-value="3" data-key="3">3</button>
+                <button type="button" class="btn btn-operator" data-action="operator" data-value="+" data-key="+"
+                    aria-label="Add">+</button>
+
+                <!-- Row 5: Negation, 0, Decimal Point, Equals -->
+                <button type="button" class="btn btn-num" data-action="negate" data-key="±"
+                    aria-label="Toggle Sign">±</button>
+                <button type="button" class="btn btn-num" data-action="number" data-value="0" data-key="0">0</button>
+                <button type="button" class="btn btn-num" data-action="decimal" data-value="." data-key="."
+                    aria-label="Decimal point">.</button>
+                <button type="button" class="btn btn-equals" data-action="calculate" data-key="Enter"
+                    aria-label="Equals">=</button>
+            </section>
+
+            <!-- Keyboard Shortcuts Hint Footer -->
+            <footer class="calculator-footer">
+                <span>Keyboard Enabled: [0-9] [+-*/] [Enter] [Esc] [⌫]</span>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Application Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
